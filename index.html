@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081321">
+<meta name="description" content="JARVIS — your personal AI assistant">
+<link rel="manifest" href="manifest.webmanifest">
+<title>JARVIS — Personal AI Assistant</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101e30;--panel2:#14253b;--line:#263b55;--muted:#9aadc5;--text:#eef5ff;--blue:#69aaff;--cyan:#69e2e8;--green:#65d6a4;--amber:#ffc66d;--red:#ff8290}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17345a 0,#07111f 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{color:var(--text);background:#172b43;border:1px solid #35516e;border-radius:12px;padding:11px 14px;cursor:pointer}button:active{transform:scale(.98)}button.primary{background:#2365b6;border-color:#3c8be9}button.good{background:#15543f;border-color:#26815e}button.warn{background:#593b20;border-color:#91622f}button.ghost{background:transparent}button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea,select{width:100%;color:var(--text);background:#091625;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}textarea{min-height:82px;resize:vertical}
+.app{max-width:760px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(88px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px 14px}.brand{display:flex;align-items:center;gap:11px}.orb{width:42px;height:42px;border-radius:50%;border:1px solid #5ba7ff;display:grid;place-items:center;box-shadow:0 0 20px #398cff66,inset 0 0 16px #398cff44;color:#a9d5ff;font-size:21px}.brand h1{font-size:21px;letter-spacing:2px;margin:0}.sub{color:var(--muted);font-size:12px}.statuspill{font-size:11px;border:1px solid #31604f;color:#8de7bc;background:#102a25;padding:6px 9px;border-radius:30px;white-space:nowrap}
+.hero{border:1px solid #2b4a6b;background:linear-gradient(135deg,#102943,#0d1b2c 70%);border-radius:20px;padding:17px;margin:4px 0 13px;box-shadow:0 12px 32px #0003}.heroTop{display:flex;justify-content:space-between;gap:12px;align-items:center}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:1.6px}.hero h2{font-size:22px;margin:5px 0}.hero p{color:#b6c8de;margin:4px 0 0;font-size:13px}.brain{font-size:31px;color:#8fc7ff;text-shadow:0 0 16px #479fff}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.tab{padding:10px 5px;font-size:12px;background:#0d1b2c;border-color:#243a53}.tab.active{background:#19416a;border-color:#4d91d6;color:#fff}
+.panel{background:linear-gradient(150deg,#122238,#0e1b2c);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}.panel h3{font-size:16px;margin:0 0 11px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row input{flex:1}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#091726;border:1px solid #20364f;border-radius:12px;padding:11px}.stat strong{display:block;font-size:22px;margin-top:3px}.stat span{font-size:11px;color:var(--muted)}
+.chat{height:42vh;min-height:260px;max-height:440px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:4px 1px}.bubble{max-width:88%;padding:11px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.assistant{align-self:flex-start;background:#172c43;border:1px solid #2b4b69}.user{align-self:flex-end;background:#174a7a;border:1px solid #3475ac}.chattools{display:flex;gap:8px;margin-top:9px}.chattools input{flex:1}.chattools button{white-space:nowrap}
+.item{display:flex;gap:9px;align-items:center;padding:10px 0;border-top:1px solid #23374e}.item:first-child{border-top:0}.item .grow{flex:1;min-width:0;overflow-wrap:anywhere}.item small{display:block;color:var(--muted)}.item.done .grow{text-decoration:line-through;color:#8093a9}.action{border:1px solid #76572e;background:#2b241b;border-radius:12px;padding:12px;margin:9px 0}.action strong{display:block;margin-bottom:5px}.actionBtns{display:flex;gap:8px;margin-top:9px}.actionBtns button{flex:1}
+.hidden{display:none!important}.view{display:none}.view.active{display:block}.footnote{font-size:11px;color:#8498b1;text-align:center;padding:14px 4px}.sectionTitle{display:flex;justify-content:space-between;align-items:center;gap:8px}
+@media(min-width:600px){.app{padding-top:24px}.hero{padding:22px}.chat{height:390px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="orb">◈</div><div><h1>JARVIS</h1><div class="sub">PERSONAL ASSISTANT · VERSION 1.0</div></div></div><div class="statuspill" id="brainStatus">LOCAL MEMORY ON</div></header>
+<section class="hero"><div class="heroTop"><div><div class="eyebrow">SYSTEM ONLINE</div><h2>Good to see you.</h2><p>Your personal workspace is ready. What should we work on?</p></div><div class="brain">◎</div></div></section>
+<nav class="tabs">
+<button class="tab active" data-view="home">Home</button><button class="tab" data-view="chatView">Talk</button><button class="tab" data-view="tasksView">Tasks</button><button class="tab" data-view="memoryView">Memory</button>
+</nav>
+<section class="view active" id="home">
+<div class="panel"><div class="sectionTitle"><h3>Today's overview</h3><span class="tiny" id="today"></span></div><div class="stats"><div class="stat"><span>Completed</span><strong id="doneCount">0</strong></div><div class="stat"><span>Pending</span><strong id="pendingCount">0</strong></div><div class="stat"><span>Memories</span><strong id="memoryCount">0</strong></div></div><p class="tiny" id="progressText">Add a task to start tracking your progress.</p></div>
+<div class="panel"><h3>Quick command</h3><div class="row"><input id="quickInput" placeholder="Try: add task practise SQL joins"><button class="primary" id="quickSend">Send</button></div><p class="tiny">JARVIS will prepare an action and ask you before changing your task list.</p></div>
+<div class="panel"><h3>Pending approvals</h3><div id="approvalList" class="muted tiny">No actions waiting for approval.</div></div>
+<div class="panel"><h3>System limits</h3><p class="tiny">Local memory and basic commands work in this browser. The cloud AI brain is not connected yet. No background listening or guaranteed closed-app reminders in this version.</p></div>
+</section>
+<section class="view" id="chatView">
+<div class="panel"><div class="sectionTitle"><h3>Talk to JARVIS</h3><button class="ghost" id="clearChat">Clear chat</button></div><div class="chat" id="chat"><div class="bubble assistant">Hello. I'm JARVIS. I can manage simple tasks and remember notes in this first version. My cloud reasoning connection is the next build step.</div></div><div class="chattools"><input id="chatInput" placeholder="Ask or give me a command…"><button class="primary" id="sendChat">Send</button></div><div class="row" style="margin-top:8px"><button id="micBtn">🎙 Speak</button><button id="speakToggle" class="ghost">Voice replies: ON</button></div><p class="tiny">Voice recognition depends on browser support and may need internet. You can always type.</p></div>
+</section>
+<section class="view" id="tasksView">
+<div class="panel"><h3>Add a task</h3><div class="row"><input id="taskInput" placeholder="Example: revise Excel formulas"><button class="primary" id="addTask">Add</button></div><div id="taskList"></div></div>
+<div class="panel"><h3>Reminders</h3><div class="row"><input id="reminderInput" placeholder="What should I remember?"></div><div class="row" style="margin-top:8px"><input id="reminderTime" type="time" value="18:30"><button class="primary" id="addReminder">Save reminder</button></div><div id="reminderList"></div><p class="tiny">Reminders are checked while this page is open. Browser notifications need permission.</p></div>
+</section>
+<section class="view" id="memoryView">
+<div class="panel"><h3>JARVIS memory</h3><p class="tiny">Save useful facts, goals or preferences. They stay in this browser on this device.</p><textarea id="memoryInput" placeholder="Example: My current goal is to become a Business Data Analyst."></textarea><button class="primary" id="saveMemory" style="margin-top:8px">Save to memory</button><div id="memoryList"></div></div>
+<div class="panel"><h3>Backup</h3><div class="row"><button id="exportBtn">Export backup</button><label class="row">Import <input id="importFile" type="file" accept="application/json"></label></div><p class="tiny">Use a backup to move tasks and memory between devices. Browser data is not automatically synced.</p></div>
+</section>
+<div class="footnote">JARVIS 1.0 · Local-first foundation · You approve actions</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const get=(k,f)=>{try{const x=JSON.parse(localStorage.getItem(k));return x??f}catch{return f}};
+let tasks=get('jaguar_tasks',[]), reminders=get('jaguar_reminders',[]), memories=get('jarvis_memories',[]), approvals=[], chatHistory=[], voiceOn=true, notified=new Set();
+function persist(){localStorage.setItem('jaguar_tasks',JSON.stringify(tasks));localStorage.setItem('jaguar_reminders',JSON.stringify(reminders));localStorage.setItem('jarvis_memories',JSON.stringify(memories));render()}
+function say(s){if(!voiceOn||!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-IN';speechSynthesis.speak(u)}
+function status(s){$('brainStatus').textContent=s}
+function addBubble(text,who='assistant'){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('chat').append(d);$('chat').scrollTop=$('chat').scrollHeight}
+function reply(s){addBubble(s);say(s)}
+function render(){
+ const done=tasks.filter(t=>t.done).length, pending=tasks.length-done;
+ $('doneCount').textContent=done;$('pendingCount').textContent=pending;$('memoryCount').textContent=memories.length;
+ $('progressText').textContent=tasks.length?`${Math.round(done/tasks.length*100)}% complete · ${pending} task(s) remaining.`:'Add a task to start tracking your progress.';
+ $('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+ $('taskList').replaceChildren();tasks.forEach((t,i)=>{const d=document.createElement('div');d.className='item'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!t.done;cb.style.width='20px';cb.onchange=()=>{tasks[i].done=cb.checked;persist()};const span=document.createElement('div');span.className='grow';span.textContent=t.name;const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>propose({type:'deleteTask',index:i,label:'Delete task: '+t.name});d.append(cb,span,del);$('taskList').append(d)});
+ $('reminderList').replaceChildren();reminders.forEach((r,i)=>{const d=document.createElement('div');d.className='item';const s=document.createElement('div');s.className='grow';s.textContent=r.time+' — '+r.text;const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>propose({type:'deleteReminder',index:i,label:'Delete reminder: '+r.text});d.append(s,del);$('reminderList').append(d)});
+ $('memoryList').replaceChildren();memories.forEach((m,i)=>{const d=document.createElement('div');d.className='item';const s=document.createElement('div');s.className='grow';s.textContent=m.text;const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>propose({type:'deleteMemory',index:i,label:'Delete memory note'});d.append(s,del);$('memoryList').append(d)});
+ $('approvalList').replaceChildren();if(!approvals.length){$('approvalList').textContent='No actions waiting for approval.';return}approvals.forEach((a,i)=>{const d=document.createElement('div');d.className='action';const b=document.createElement('strong');b.textContent='Approval needed';const p=document.createElement('div');p.textContent=a.label;const btn=document.createElement('div');btn.className='actionBtns';const yes=document.createElement('button');yes.className='good';yes.textContent='Approve';yes.onclick=()=>runApproval(i);const no=document.createElement('button');no.className='warn';no.textContent='Reject';no.onclick=()=>{approvals.splice(i,1);render()};btn.append(yes,no);d.append(b,p,btn);$('approvalList').append(d)});
+}
+function propose(a){approvals.push(a);render();reply('I have prepared this action: '+a.label+'. Please approve or reject it.')}
+function runApproval(i){const a=approvals[i];if(!a)return;
+ if(a.type==='addTask')tasks.push({name:a.name,done:false});
+ if(a.type==='deleteTask'&&tasks[a.index])tasks.splice(a.index,1);
+ if(a.type==='addReminder')reminders.push({text:a.text,time:a.time});
+ if(a.type==='deleteReminder'&&reminders[a.index])reminders.splice(a.index,1);
+ if(a.type==='addMemory')memories.push({text:a.text,created:new Date().toISOString()});
+ if(a.type==='deleteMemory'&&memories[a.index])memories.splice(a.index,1);
+ approvals.splice(i,1);persist();reply('Approved. The action is complete.');
+}
+function handle(text){const s=text.trim();if(!s)return;addBubble(s,'user');const low=s.toLowerCase();
+ let m=s.match(/^(?:add task|create task|remind me to study)\s+(.+)/i);
+ if(m){propose({type:'addTask',name:m[1].trim(),label:'Add task: '+m[1].trim()});return}
+ m=s.match(/^remind me at (\d{1,2}:\d{2})\s*(am|pm)?\s+to\s+(.+)/i);
+ if(m){let h=+m[1].split(':')[0],mi=m[1].split(':')[1],ap=(m[2]||'').toLowerCase();if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0;const time=String(h).padStart(2,'0')+':'+mi;propose({type:'addReminder',text:m[3],time,label:`Set reminder at ${time}: ${m[3]}`});return}
+ if(/show progress|my progress|how am i doing/.test(low)){reply(`You've completed ${tasks.filter(t=>t.done).length} of ${tasks.length} tasks. You have ${tasks.filter(t=>!t.done).length} pending.`);return}
+ if(/what.*remember|show memory|my memory/.test(low)){reply(memories.length?`I have ${memories.length} saved notes:\n`+memories.map((m,i)=>`${i+1}. ${m.text}`).join('\n'):'I do not have any saved notes yet. Add a note in the Memory tab.');return}
+ if(/help|what can you do/.test(low)){reply('I can add tasks, set reminders, report your task progress and save memory notes. Example: “Add task practise SQL joins”. Actions from chat need your approval. My cloud AI reasoning is not connected yet.');return}
+ reply('I can store that as a memory note, or you can connect the cloud AI brain in the next build. To save it, open Memory and add a note. I will not pretend to understand requests that this basic version cannot process.');
+}
+function sendFrom(id){const v=$(id).value;$(id).value='';handle(v)}
+$('sendChat').onclick=()=>sendFrom('chatInput');$('chatInput').onkeydown=e=>{if(e.key==='Enter')sendFrom('chatInput')};
+$('quickSend').onclick=()=>{const v=$('quickInput').value;$('quickInput').value='';handle(v)};
+$('addTask').onclick=()=>{const v=$('taskInput').value.trim();if(v){tasks.push({name:v,done:false});$('taskInput').value='';persist()}};
+$('addReminder').onclick=()=>{const v=$('reminderInput').value.trim(),time=$('reminderTime').value;if(v&&time){reminders.push({text:v,time});$('reminderInput').value='';persist()}};
+$('saveMemory').onclick=()=>{const v=$('memoryInput').value.trim();if(v){memories.push({text:v,created:new Date().toISOString()});$('memoryInput').value='';persist();reply('Saved that note to local memory.')}};
+$('clearChat').onclick=()=>{$('chat').replaceChildren();addBubble('Chat cleared. What would you like to do?')};
+$('speakToggle').onclick=()=>{voiceOn=!voiceOn;$('speakToggle').textContent='Voice replies: '+(voiceOn?'ON':'OFF')};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('micBtn').onclick=()=>{if(!SR){reply('Speech recognition is not available in this browser. Please type instead.');return}const r=new SR();r.lang='en-IN';r.interimResults=false;r.onresult=e=>handle(e.results[0][0].transcript);r.onerror=e=>reply('Microphone issue: '+e.error);r.start()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view))});
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({tasks,reminders,memories},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jarvis-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.tasks)||!Array.isArray(x.reminders))throw Error();tasks=x.tasks;reminders=x.reminders;memories=Array.isArray(x.memories)?x.memories:[];persist();reply('Backup imported.')}catch{reply('That backup file is not valid.')}e.target.value=''};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+setInterval(()=>{const d=new Date(),tm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),day=d.toDateString();reminders.forEach(r=>{const k=day+tm+r.text;if(r.time===tm&&!notified.has(k)){notified.add(k);const msg='Reminder: '+r.text;say(msg);if('Notification'in window&&Notification.permission==='granted')new Notification('JARVIS',{body:msg})}})},15000);
+render();
+</script>
+</body></html>
